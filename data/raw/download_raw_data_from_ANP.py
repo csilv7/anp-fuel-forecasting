@@ -1,11 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
-# https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/vendas-de-derivados-de-petroleo-e-biocombustiveis
-
-BASE_DIR = Path(
-    "C:/Users/breno/Documents/Projetos em Python/anp-fuel-forecasting/"
-)
+BASE_DIR = Path("C:/Users/breno/Documents/Projetos em Python/anp-fuel-forecasting/")
 RAW_DIR = BASE_DIR / "data/raw"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
