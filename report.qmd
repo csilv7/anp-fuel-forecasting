@@ -1,0 +1,71 @@
+---
+title: "Modelos de Previsão à Série Histórica de Vendas de Combustíveis por Segmento"
+subtitle: "usando dados abertos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis"
+author: "Breno C R Silva"
+date: today
+lang: pt-BR
+format:
+  html:
+    number-sections: true
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-summary: "Ver Código"
+execute:
+  echo: true
+  warning: false
+  cache: false
+---
+
+# INTRODUÇÃO
+
+Este pequeno projeto tem como intuito apresentar a aplicação de alguns modelos de previsão de séries temporais para a previsão de vendas de combustíveis por segmento, utilizando dados abertos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP).
+
+# MATERIAIS E MÉTODOS
+
+## Base de Dados
+
+Os dados utilizados provêm da [Série Histórica de Vendas de Combustíveis por Segmento](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/vdpb/vcs/vendas-combustiveis-segmento-m3.csv), disponibilizada em formato aberto pela Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), com registros mensais expressos em metros cúbicos ($\\text{m}^3$). 
+
+Para manter o escopo enxuto e permitir uma análise aprofundada, adotou-se o recorte referente ao produto **Gasolina C** na unidade da federação **Pará**, segmentado pela categoria **Posto Revendedor**. Os demias segmentos disponíveis na base de dados eram **TRR** e **Consumidor Final**. O período contemplado para análise é de **mês/ano inicial** a **mês/ano final**, com $N = \text{x}$) observações mensais. 
+
+Na etapa de pré-processamento, os campos de ano e mês foram convertidos para o tipo temporal nativo `datetime`, ordenados cronologicamente e definidos como índice da série. Para a avaliação preditiva fora da amostra (*out-of-sample*), a série foi particionada em conjunto de **treino** (**período de treino**, utilizado para estimação dos parâmetros) e conjunto de **teste** (**período de teste**, reservado para validação).
+
+## Software e Bibliotecas
+
+Todo o fluxo de processamento, modelagem e geração de gráficos foi desenvolvido em linguagem **Python** e estruturado de forma reprodutível por meio do ecossistema **Quarto** (`.qmd`), integrando código executável e narrativa técnica em um único documento HTML.
+
+As principais bibliotecas utilizadas foram: 
+
+* **Pandas e NumPy:** manipulação tabular, filtragem, indexação temporal e cálculo de métricas de erro;
+* **Matplotlib e Seaborn:** construção de visualizações estatísticas sob abordagem orientada a objetos (`Figure` e `Axes`);
+* **Statsmodels:** testes de raiz unitária e estacionariedade, análise correlográfica, estimação dos modelos de Suavização Exponencial (`ExponentialSmoothing`) e modelagem estocástica (`SARIMAX`), além dos testes de diagnóstico residual.
+
+## Técnicas de Previsão
+
+### Suavização Exponencial de Holt-Winters
+
+O método de Holt-Winters estende a suavização exponencial ao decompor a série em três componentes latentes — **nível** ($\alpha$), **tendência** ($\beta$) e **sazonalidade** ($\gamma$) — atribuindo pesos decrescentes exponencialmente às observações mais antigas. 
+
+Conforme o comportamento da amplitude sazonal observado na análise exploratória, o modelo pode assumir formulação **aditiva** (quando a variação sazonal é aproximadamente constante ao longo do tempo) ou **multiplicativa** (quando a sazonalidade cresce proporcionalmente ao nível da série). 
+
+Os parâmetros de suavização foram estimados automaticamente por otimização numérica. 
+
+### Modelagem Estocástica Autorregressiva Integrada de Médias Móveis Sazonal (SARIMA)
+
+A modelagem estocástica seguiu o ciclo iterativo de **Box-Jenkins**, estruturado na especificação $\text{SARIMA}(p, d, q) \times (P, D, Q)_{s}$, em que $s = 12$ representa a periodicidade mensal: 
+
+1. **Estacionariedade:** verificação da estabilidade da média e da presença de raízes unitárias por meio de inspeção visual e dos testes **Augmented Dickey-Fuller (ADF)** e **KPSS**, definindo as ordens de diferenciação regular ($d$) e sazonal ($D$);
+2. **Identificação:** análise da Função de Autocorrelação (**ACF**) e da Função de Autocorrelação Parcial (**PACF**) da série estacionária para delimitar um conjunto parcimonioso de ordens candidatas $(p, q)$ e $(P, Q)$;
+3. **Estimação e Diagnóstico:** ajuste dos modelos candidatos via Máxima Verossimilhança (`SARIMAX`) e verificação dos pressupostos de ruído branco nos resíduos — **Ljung-Box** para independência serial e **Jarque-Bera** para normalidade; 
+4. **Seleção e Avaliação:** comparação dos candidatos válidos pelos critérios de informação **AIC** e **BIC** (quanto menores, melhor) e pelo desempenho preditivo no conjunto de teste segundo as métricas **MAE**, **RMSE** e **MAPE**.
+
+# RESULTADOS E DISCUSSÕES
+
+## Análise Exploratória
+
+## Suavização Exponencial de Holt-Winters
+
+## Modelagem Estocástica Autorregressiva Integrada de Médias Móveis Sazonal (SARIMA)
+
+## Comparação dos Modelos

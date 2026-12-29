@@ -1,0 +1,36 @@
+# ==========================================
+# Python e Ambiente Virtual
+# ==========================================
+.venv/ 
+venv/ 
+env/ 
+__pycache__
+*.py[cod] 
+*$py.class 
+.ipynb\_checkpoints/ 
+
+# ========================================== 
+# Dados (evita subir bases pesadas/brutas) 
+# ========================================== 
+# data/raw/* 
+# data/processed/* 
+!data/raw/.gitkeep 
+!data/processed/.gitkeep 
+
+# ========================================== 
+# Quarto (caches e artefatos de compilação) 
+# ========================================== 
+/.quarto/ 
+*\_cache/ 
+*\_files/ 
+
+# Se publicar via GitHub Actions, descomente a linha abaixo: 
+_site/ 
+report.html 
+
+# ========================================== 
+# Editores e Sistema Operacional 
+# ========================================== 
+.vscode/ 
+.DS\_Store 
+Thumbs.db

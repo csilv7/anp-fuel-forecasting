@@ -1,0 +1,16 @@
+title: "Modelos de Previsão à Série Histórica de Vendas de Combustíveis por Segmento"
+subtitle: "usando dados abertos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis"
+author: "Breno C R Silva"
+date: today
+lang: pt-BR
+format:
+  html:
+    number-sections: true
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-summary: "Ver código"
+execute:
+  echo: true
+  warning: false
+  cache: true
